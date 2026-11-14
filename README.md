@@ -11,6 +11,10 @@ load a generated sample company and act as HR, payroll, Finance, an auditor or a
 under the Income-tax Act, 2025, EPF, ESI and state professional tax and welfare fund under the Labour Codes, with every
 rule tested and every payslip traceable to the rule that produced it.
 
+**[Try the live demo](https://payflow-demo-30jz.onrender.com)**: sign up, choose "Load a sample company", and switch
+roles with **View this sample as**. It runs on free hosting, so the first visit after a quiet spell can take up to a
+minute to wake.
+
 > **Synthetic data only.** PayFlow is a portfolio project. Its rules were reviewed against Indian regulations in
 > October 2026, but it is not a certified payroll product and its exports are not government or bank upload
 > formats. See the [compliance notes](docs/compliance-notes.md).
@@ -172,6 +176,12 @@ installs Chromium.
 
 Set `DATABASE_URL` to use a PostgreSQL server instead of the embedded database. The other settings (data folder,
 demo size, ports, rate limits) are listed in the [architecture walkthrough](docs/architecture.md#configuration).
+
+**Hosted demo.** The live demo is one Render web service: `npm ci --include=dev && npm run build`, then
+`node apps/api/dist/server.js` with `HOST=0.0.0.0`, `PAYFLOW_WEB_DIST=apps/web/dist` (the API also serves the built web
+app), `PAYFLOW_DEMO_TENANT=off` (no built-in Aster Group; visitors load their own sample company), `NODE_ENV=development`
+and `DATABASE_URL` pointing at a free PostgreSQL database. The embedded database needs more memory at start-up than the
+free 512 MB instance allows.
 
 ## License
 
